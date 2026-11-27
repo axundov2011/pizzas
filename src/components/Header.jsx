@@ -1,35 +1,50 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 import logo from "../assets/img/pizza-logo.jpg";
 import SearchInput from "./Search";
+import { languages } from "../i18n/translations";
+import { useLocale } from "../i18n/LocaleContext";
 
 const Header = () => {
-  const location = useLocation()
-  const { items, totalPrice } = useSelector((state) => state.cart);
-  const  totalCount = items.reduce((sum, item) => sum + item.count, 0);
+  const location = useLocation();
+  const { totalPrice, totalCount } = useSelector((state) => state.cart);
+  const { locale, setLocale, t } = useLocale();
 
   return (
     <div>
       <div className="header">
         <div className="container">
-          <Link to="/">
+          <Link to="/" className="header__brand-link">
             <div className="header__logo">
               <img className="me-3" width="68" src={logo} alt="Pizza logo" />
               <div>
                 <h1>React Pizza</h1>
-
-                <p>самая вкусная пицца во вселенной</p>
+                <p>{t.brandTagline}</p>
               </div>
             </div>
           </Link>
-          <SearchInput  />
-          <div className="header__cart">
-        {
-          location.pathname !== '/cart' && (
-            <Link to="/cart" className="button button--cart">
-            <span>{totalPrice} P</span>
+          <SearchInput />
+          <div className="header__actions">
+            <div className="language-switcher" aria-label="Language">
+              {languages.map((language) => (
+                <button
+                  type="button"
+                  key={language.code}
+                  className={locale === language.code ? "active" : ""}
+                  onClick={() => setLocale(language.code)}
+                  title={language.label}
+                  aria-pressed={locale === language.code}
+                >
+                  {language.short}
+                </button>
+              ))}
+            </div>
+            <div className="header__cart">
+              {location.pathname !== "/cart" && (
+                <Link to="/cart" className="button button--cart">
+            <span>{totalPrice} {t.currency}</span>
             <div className="button__delimiter"></div>
             <svg
               width="18"
@@ -61,9 +76,9 @@ const Header = () => {
               />
             </svg>
             <span>{totalCount}</span>
-          </Link>
-          )
-        }
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       </div>

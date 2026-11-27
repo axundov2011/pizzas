@@ -3,25 +3,37 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { addItem } from "../../redux/slices/cartSlice";
 import { Button } from "reactstrap";
+import { Link } from "react-router-dom";
+import { useLocale } from "../../i18n/LocaleContext";
+import { localizePizzaTitle } from "../../i18n/translations";
+import { getPizzaVariantPrice } from "../../utils/pizza";
 
-const PizzaBlok = ({ id, title, price, imageUrl, sizes, types, }) => {
-  const typeNames = ["тонкое ", "традиционное "];
+const PizzaBlok = ({ id, title, price, imageUrl, sizes, types }) => {
   const dispatch = useDispatch();
-  const cartItem = useSelector((state) => state.cart.items.find((obj) => obj.id === id));
-  const [activeType, setActiveType] = useState(0);
+  const { locale, t } = useLocale();
+  const [activeType, setActiveType] = useState(types?.[0] ?? 0);
   const [activeSize, setActiveSize] = useState(0);
-
-  const addedCount = cartItem ? cartItem.count : 0;
+  const selectedSize = sizes?.[activeSize];
+  const selectedPrice = getPizzaVariantPrice(price, activeSize);
+  const addedCount = useSelector(
+    (state) =>
+      state.cart.items.find(
+        (item) =>
+          item.id === id &&
+          item.type === activeType &&
+          item.size === selectedSize
+      )?.count || 0
+  );
+  const localizedTitle = localizePizzaTitle(id, title, locale);
 
   const onClickAdd = () => {
     const item = {
       id,
-      title,
-      price,
+      title: localizedTitle,
+      price: selectedPrice,
       imageUrl,
-      type: typeNames[activeType],
-      size: sizes[activeSize],
-      count: 0,
+      type: activeType,
+      size: selectedSize,
     };
     dispatch(addItem(item));
   };
@@ -31,18 +43,27 @@ const PizzaBlok = ({ id, title, price, imageUrl, sizes, types, }) => {
   return (
     <div className="pizza-block-wrapper">
       <div className="pizza-block">
-        <img className="pizza-block__image" src={imageUrl} alt="Pizza" />
-        <h4 className="pizza-block__title">{title}</h4>
+        <Link to={`pizza/${id}`} className="pizza-block__link">
+          <div className="pizza-block__image-wrap">
+            <img
+              className="pizza-block__image"
+              src={imageUrl}
+              alt={localizedTitle}
+            />
+            <span>{t.view}</span>
+          </div>
+          <h4 className="pizza-block__title">{localizedTitle}</h4>
+        </Link>
         <div className="pizza-block__selector">
           <ul>
             {types &&
               types.map((typeId) => (
                 <li
-                 key={typeId}
+                  key={typeId}
                   onClick={() => setActiveType(typeId)}
                   className={activeType === typeId ? "active" : ""}
                 >
-                  {typeNames[typeId]}
+                  {t.dough[typeId]}
                 </li>
               ))}
           </ul>
@@ -51,16 +72,21 @@ const PizzaBlok = ({ id, title, price, imageUrl, sizes, types, }) => {
               sizes.map((size, i) => (
                 <li
                   onClick={() => setActiveSize(i)}
-                  className={setActiveSize === i ? "active" : ""}
+                  className={activeSize === i ? "active" : ""}
                   key={i}
                 >
-                  {size} см .
+                  {size} {t.cm}
                 </li>
               ))}
           </ul>
         </div>
         <div className="pizza-block__bottom">
-          <div className="pizza-block__price">от {price} ₽</div>
+          <div className="pizza-block__price">
+            <small>{t.from}</small>
+            <strong>
+              {selectedPrice} {t.currency}
+            </strong>
+          </div>
           <Button
             onClick={onClickAdd}
             className="button button--outline button--add"
@@ -77,7 +103,7 @@ const PizzaBlok = ({ id, title, price, imageUrl, sizes, types, }) => {
                 fill="white"
               />
             </svg>
-            <span>Добавить</span>
+            <span>{t.add}</span>
             {addedCount > 0 && <i>{addedCount}</i>}
           </Button>
         </div>

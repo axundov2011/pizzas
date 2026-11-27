@@ -1,4 +1,9 @@
 .root {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+
     li {
       display: inline-block;
    
@@ -10,7 +15,7 @@
         justify-content: center;
         border: 1px solid #fe5f1e;
         border-radius: 30px;
-        margin-right: 10px;
+        margin-right: 0;
         cursor: pointer;
         display: inline-block;
         color: #fe5f1e;

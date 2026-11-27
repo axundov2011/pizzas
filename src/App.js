@@ -1,8 +1,6 @@
 import React from "react";
 import "./scss/app.scss";
 
-//componentler
-import Header from "./components/Header";
 import Home from "./pages/Home";
 import Cart from "./pages/Cart";
 import FullPizza from "./pages/FullPizza";

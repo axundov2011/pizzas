@@ -5,7 +5,6 @@ const initialState = {
     categoryId : 0,
     currentPage: 1,
     sort: {
-        name: "популярности",
         sortProperty: "rating",
     },
 };
@@ -15,7 +14,6 @@ const filterSlice = createSlice({
     initialState,
     reducers: {
         setCategoryId(state, action) {
-            console.log('action setCategoryId',action);
             state.categoryId = action.payload;
         },
         setSort(state, action){
@@ -28,9 +26,10 @@ const filterSlice = createSlice({
             state.currentPage = action.payload
         },
         setFilters(state, action) {
-            state.sort = action.payload.sort;
-            state.currentPage = Number(action.payload.currentPage);
-            state.categoryId = Number(action.payload.categoryId);
+            state.sort = action.payload.sort || initialState.sort;
+            state.currentPage = Math.max(1, Number(action.payload.currentPage) || 1);
+            state.categoryId = Math.max(0, Number(action.payload.categoryId) || 0);
+            state.searchValue = action.payload.searchValue || '';
         }
     }
 }) 

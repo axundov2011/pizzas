@@ -1,20 +1,22 @@
 import React, { useState,  useRef, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { setSort } from "../redux/slices/filterSlice";
+import { useLocale } from "../i18n/LocaleContext";
 
 
 export const sortList = [
-  { name: "популярности(DESC)", sortProperty: "rating" },
-  { name: "популярности(ASC)", sortProperty: "-rating" },
-  { name: "цене(DESC)", sortProperty: "price" },
-  { name: "цене(ASC)", sortProperty: "-price" },
-  { name: "алфавиту(DESC)", sortProperty: "title" },
-  { name: "алфавиту(ASC)", sortProperty: "-title" },
+  { sortProperty: "rating" },
+  { sortProperty: "-rating" },
+  { sortProperty: "price" },
+  { sortProperty: "-price" },
+  { sortProperty: "title" },
+  { sortProperty: "-title" },
 ];
  
  export const Sort = () => {
   const dispatch = useDispatch();
   const sort = useSelector((state) => state.filter.sort);
+  const { t } = useLocale();
   const [openLabel, setOpenLabel] = useState(false);
   const sortRef = useRef()
 
@@ -26,27 +28,14 @@ export const sortList = [
 
 
   useEffect(() => {
-
-  //  document.body.addEventListener('click', (e) => {
-  //   console.log(e);
-  //  })
-
-
-
-
-// Burada acdigimiz table ni baglamaqdan otru normalda path yaziriq logda acanda lakin bezen path gelmediyinden composedPath()yaziriq.
-  const handleClickOutside = (e) => {
-    document.body.addEventListener('click', (e) => {
-      if(!e.composedPath().includes(sortRef.current)) {
-        setOpenLabel(false)
+    const handleClickOutside = (event) => {
+      if (sortRef.current && !sortRef.current.contains(event.target)) {
+        setOpenLabel(false);
       }
+    };
 
-    });
-  }
-    
-    document.body.addEventListener('click', handleClickOutside);
-
-    return () => document.body.removeEventListener('click', handleClickOutside);
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
   }, []);
 
   return (
@@ -64,8 +53,10 @@ export const sortList = [
             fill="#2C2C2C"
           />
         </svg>
-        <b>Сортировка по:</b>
-        <span onClick={() => setOpenLabel(!openLabel)}>{sort.name}</span>
+        <b>{t.sortLabel}</b>
+        <button type="button" onClick={() => setOpenLabel(!openLabel)}>
+          {t.sortOptions[sort.sortProperty]}
+        </button>
       </div>
       {openLabel && (
         <div className="sort__popup">
@@ -79,7 +70,7 @@ export const sortList = [
                   }
                   key={i}
                 >
-                  {data.name}
+                  {t.sortOptions[data.sortProperty]}
                 </li>
               ))}
           </ul>

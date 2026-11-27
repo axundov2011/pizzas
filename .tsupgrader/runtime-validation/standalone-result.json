@@ -1,0 +1,115 @@
+{
+  "planHash": "bbd7f7d123d07704d24eafd3ca053c6d0be67c7bac3993ccfc181268413ee9e8",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-11-26T12:22:20.4307338Z",
+  "retryCount": 1,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 47967,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E web-pizza@0.1.0 build\r\n\u003E react-scripts build\r\n\r\n(node:18716) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead\r\n(Use \u0060node --trace-deprecation ...\u0060 to show where the warning was created)\r\nCreating an optimized production build...\r\nBrowserslist: caniuse-lite is outdated. Please run:\r\n  npx update-browserslist-db@latest\r\n  Why you should do it regularly: https://github.com/browserslist/update-db#readme\r\nBrowserslist: caniuse-lite is outdated. Please run:\r\n  npx update-browserslist-db@latest\r\n  Why you should do it regularly: https://github.com/browserslist/update-db#readme\r\nCompiled successfully.\r\n\r\nFile sizes after gzip:\r\n\r\n  171.56 kB  build\\static\\js\\main.5bad1ae4.js\r\n  2.54 kB    build\\static\\css\\main.c29266a0.css\r\n\r\nThe project was built assuming it is hosted at /.\r\nYou can control this with the homepage field in your package.json.\r\n\r\nThe build folder is ready to be deployed.\r\nYou may serve it with a static server:\r\n\r\n  npm install -g serve\r\n  serve -s build\r\n\r\nFind out more about deployment here:\r\n\r\n  https://cra.link/deployment\r\n\r\n",
+        "durationMs": 40066
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E web-pizza@0.1.0 test\r\n\u003E react-scripts test --watchAll=false --runInBand\r\n\r\nPASS src/redux/slices/cartSlice.test.js\r\n  cartSlice\r\n    \u221A tracks separate pizza variants and recalculates totals on changes (3 ms)\r\n    \u221A does not decrement a variant below one and resets totals when cleared\r\n\r\nTest Suites: 1 passed, 1 total\r\nTests:       2 passed, 2 total\r\nSnapshots:   0 total\r\nTime:        1.767 s, estimated 2 s\r\nRan all test suites.\r\n",
+        "durationMs": 3632,
+        "testResults": {
+          "testFramework": "jest",
+          "runnerDetectedFrom": "output_banner",
+          "testsTotal": 2,
+          "testsPassed": 2,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "home-route-http-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\r\n\u003Chtml lang=\u0022en\u0022\u003E\r\n  \u003Chead\u003E\r\n    \u003Cmeta charset=\u0022utf-8\u0022 /\u003E\r\n    \u003Clink rel=\u0022icon\u0022 href=\u0022/favicon.ico\u0022 /\u003E\r\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022 /\u003E\r\n    \u003Cmeta name=\u0022theme-color\u0022 content=\u0022#000000\u0022 /\u003E\r\n    \u003Cmeta\r\n      name=\u0022description\u0022\r\n      content=\u0022Web site created using create-react-app\u0022\r\n    /\u003E\r\n    \u003Clink rel=\u0022apple-touch-icon\u0022 href=\u0022/logo192.png\u0022 /\u003E\r\n\r\n        \u003C!--\r\nfonts\r\n    --\u003E\r\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.googleapis.com\u0022\u003E\r\n\u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.gstatic.com\u0022 crossorigin\u003E\r\n\u003Clink href=\u0022https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900\u0026display=swap\u0022 rel=\u0022stylesheet\u0022\u003E\r\n    \u003C!--\r\n      manifest.json provides metadata used when your web app is installed on a\r\n      user\u0027s mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/\r\n    --\u003E\r\n    \u003Clink rel=\u0022manifest\u0022 href=\u0022/manifest.json\u0022 /\u003E\r\n    \u003C!--\r\n      Notice the use of  in the tags above.\r\n      It will be replaced with the URL of the \u0060public\u0060 folder during the build.\r\n      Only files inside the \u0060public\u0060 folder can be referenced from the HTML.\r\n\r\n      Unlike \u0022/favicon.ico\u0022 or \u0022favicon.ico\u0022, \u0022/favicon.ico\u0022 will\r\n      work correctly both with client-side routing and a non-root public URL.\r\n      Learn how to configure a non-root public URL by running \u0060npm run build\u0060.\r\n    --\u003E\r\n    \u003Ctitle\u003EReact App\u003C/title\u003E\r\n  \u003Cscript defer src=\u0022/static/js/bundle.js\u0022\u003E\u003C/script\u003E\u003C/head\u003E\r\n  \u003Cbody\u003E\r\n    \u003Cnoscript\u003EYou need to enable JavaScript to run this app.\u003C/noscript\u003E\r\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\r\n    \u003C!--\r\n      This HTML file is a template.\r\n      If you open it directly in the browser, you will see an empty page.\r\n\r\n      You can add webfonts, meta tags, or analytics to this file.\r\n      The build step will place the bundled scripts into the \u003Cbody\u003E tag.\r\n\r\n      To begin the development, run \u0060npm start\u0060 or \u0060yarn start\u0060.\r\n      To create a production bundle, use \u0060npm run build\u0060 or \u0060yarn build\u0060.\r\n    --\u003E\r\n  \u003C/body\u003E\r\n\u003C/html\u003E\r\n\n--- server output ---\n\r\n\u003E web-pizza@0.1.0 start\r\n\u003E react-scripts start\r\n\r\n(node:7260) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead\r\n(Use \u0060node --trace-deprecation ...\u0060 to show where the warning was created)\r\nBrowserslist: caniuse-lite is outdated. Please run:\r\n  npx update-browserslist-db@latest\r\n  Why you should do it regularly: https://github.com/browserslist/update-db#readme\r\n(node:7260) [DEP_WEBPACK_DEV_SERVER_ON_AFTER_SETUP_MIDDLEWARE] DeprecationWarning: \u0027onAfterSetupMiddleware\u0027 option is deprecated. Please use the \u0027setupMiddlewares\u0027 option.\r\n(node:7260) [DEP_WEBPACK_DEV_SERVER_ON_BEFORE_SETUP_MIDDLEWARE] DeprecationWarning: \u0027onBeforeSetupMiddleware\u0027 option is deprecated. Please use the \u0027setupMiddlewares\u0027 option.\r\nStarting the development server...\r\n\r\nCompiled successfully!\r\n\r\nYou can now view web-pizza in the browser.\r\n\r\n  Local:            http://localhost:3001\r\n  On Your Network:  http://192.168.0.101:3001\r\n\r\nNote that the development build is not optimized.\r\nTo create a production build, use npm run build.\r\n\r\nwebpack compiled \u001B[1m\u001B[32msuccessfully\u001B[39m\u001B[22m\r\n",
+        "durationMs": 17883
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "ci"
+        ],
+        "cwd": "C:\\projects\\React-Pizza",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\projects\\React-Pizza",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test",
+          "--",
+          "--watchAll=false",
+          "--runInBand"
+        ],
+        "cwd": "C:\\projects\\React-Pizza",
+        "env": {
+          "CI": "true"
+        },
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "home-route-http-200",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "start"
+        ],
+        "cwd": "C:\\projects\\React-Pizza",
+        "env": {
+          "PORT": "3001",
+          "BROWSER": "none"
+        },
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

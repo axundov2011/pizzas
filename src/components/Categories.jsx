@@ -1,15 +1,14 @@
 import React from "react";
+import { useLocale } from "../i18n/LocaleContext";
 
 
 const Categories = ({categoryId, onChangeCategoryType, }) => {
-
-const CategoriesData = ["Все", "Мясные", "Вегетарианская", "Гриль", "Острые"];
+  const { t } = useLocale();
   return (
     <div>
       <div className="categories">
         <ul>
-          {CategoriesData &&
-            CategoriesData.map((categoryName, i) => {
+          {t.categories.map((categoryName, i) => {
               return (
                 <li
                   onClick={() => onChangeCategoryType(i)}

@@ -2,42 +2,88 @@
 
 .header {
   border-bottom: 1px solid $gray-line;
-  padding: 40px 0;
-
-
+  padding: 28px 0;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
 
   .container {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 28px;
 
-    @media (max-width: 645px) {
-    flex-direction: column-reverse;
-
-    .header_cart {
-      margin-bottom: 20px;
+    @media (max-width: 900px) {
+      flex-wrap: wrap;
     }
-    }
+  }
 
+  &__brand-link {
+    flex-shrink: 0;
   }
 
   &__logo {
     display: flex;
+    align-items: center;
 
     img {
-      margin-right: 15px;
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(254, 95, 30, 0.18);
     }
 
     h1 {
       color: #181818;
-      font-size: 24px;
-      letter-spacing: 1%;
+      font-size: 22px;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       font-weight: 800;
     }
 
     p {
-      color: #7b7b7b;
+      white-space: nowrap;
+      margin-top: 3px;
+      color: #858590;
+      font-size: 13px;
+    }
+  }
+
+  &__actions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+}
+
+.language-switcher {
+  display: flex;
+  padding: 4px;
+  border: 1px solid $gray-line;
+  border-radius: 12px;
+  background: #f8f8fa;
+
+  button {
+    min-width: 34px;
+    padding: 8px 7px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #8b8b94;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.15s ease;
+
+    &:hover {
+      color: $black;
+    }
+
+    &.active {
+      color: $orange;
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(31, 32, 40, 0.08);
     }
   }
 }

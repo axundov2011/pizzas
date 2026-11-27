@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "pizzas": {
+      ".read": true,
+      ".write": false
+    }
+  }
+}

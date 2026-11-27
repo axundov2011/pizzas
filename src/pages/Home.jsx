@@ -1,7 +1,5 @@
 //hooklar
-import React, { useEffect, useRef, useCallback } from "react";
-//Api paketi
-import axios from "axios";
+import React, { useEffect, useState, useCallback } from "react";
 //Componentler
 import Categories from "../components/Categories";
 import Sort from "../components/Sort";
@@ -18,120 +16,112 @@ import {
   setCurrentPage,
   setFilters,
 } from "../redux/slices/filterSlice";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import qs from "qs";
 import { fetchPizzas } from "../redux/slices/pizzaSlice";
+import { useLocale } from "../i18n/LocaleContext";
 
 const Home = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const isSearch = useRef(false);
-  const isMounted = useRef(false);
+  const [filtersReady, setFiltersReady] = useState(false);
+  const { t } = useLocale();
 
-  const { items, status } = useSelector((state) => state.pizza);
+  const { items, status, totalPages, error } = useSelector(
+    (state) => state.pizza
+  );
   const { categoryId, sort, currentPage, searchValue } = useSelector(
     (state) => state.filter
   );
 
-  const onChangeCategoryType = useCallback((id) => {
-    dispatch(setCategoryId(id));
-  });
+  const onChangeCategoryType = useCallback(
+    (id) => {
+      dispatch(setCategoryId(id));
+      dispatch(setCurrentPage(1));
+    },
+    [dispatch]
+  );
 
   const onChangePage = (number) => {
     dispatch(setCurrentPage(number));
   };
 
-  const getPizzas = async () => {
-    const order = sort.sortProperty.includes("-") ? "asc" : "desc";
-    const sortBy = sort.sortProperty.replace("-", "");
-    const category = categoryId > 0 ? `category=${categoryId}` : "";
-    const search = searchValue ? `&search=${searchValue}` : "";
-
+  const getPizzas = useCallback(() => {
     dispatch(
       fetchPizzas({
         currentPage,
-        category,
-        sortBy,
-        order,
-        search,
+        categoryId,
+        sortProperty: sort.sortProperty,
+        searchValue,
       })
     );
     window.scrollTo(0, 0);
-  };
-
-  // Eger parametrler deyisilibse ve birinci render olundusa
-  useEffect(() => {
-    if (isMounted.current) {
-      const queryString = qs?.stringify({
-        sortProperty: sort.sortProperty,
-        categoryId,
-        currentPage,
-      });
-      navigate(`?${queryString}`);
-    }
-    isMounted.current = true;
-  }, [categoryId, sort.sortProperty, searchValue, currentPage]);
-
-  // Eger birinci render oldusa, o zaman url parametri  yoxlayiriq  ve reduxda soxranit edirik
+  }, [categoryId, currentPage, dispatch, searchValue, sort.sortProperty]);
 
   useEffect(() => {
     if (window.location.search) {
       const params = qs.parse(window.location.search.substring(1));
-      const sort = sortList.find(
+      const selectedSort = sortList.find(
         (obj) => obj.sortProperty === params.sortProperty
-      );
+      ) || sortList[0];
 
       dispatch(
         setFilters({
           ...params,
-          sort,
+          sort: selectedSort,
         })
       );
-      isSearch.current = true;
     }
-  }, []);
+    setFiltersReady(true);
+  }, [dispatch]);
 
-  // Eger birinci render olundusa, o zaman pizzalari isteyirik
   useEffect(() => {
-    window.scrollTo(0, 0);
-    if (!isSearch.current) {
+    if (filtersReady) {
       getPizzas();
     }
-    isSearch.current = false;
-  }, [categoryId, sort.sortProperty, searchValue, currentPage]);
+  }, [filtersReady, getPizzas]);
 
-  const pizzas = items.map((datas) => (
-    <Link key={datas.id} to={`pizza/${datas.id}`}>
-      <PizzaBlok {...datas} />
-    </Link>
+  useEffect(() => {
+    if (filtersReady) {
+      const queryString = qs.stringify({
+        sortProperty: sort.sortProperty,
+        categoryId,
+        currentPage,
+        searchValue,
+      });
+      navigate(`?${queryString}`, { replace: true });
+    }
+  }, [
+    categoryId,
+    currentPage,
+    filtersReady,
+    navigate,
+    searchValue,
+    sort.sortProperty,
+  ]);
+
+  const pizzas = items.map((pizza) => (
+    <PizzaBlok key={pizza.id} {...pizza} />
   ));
 
   const Skeletons = [...new Array(6)].map((_, index) => (
     <Skeleton key={index} />
   ));
 
-  useEffect(() => {
-    getPizzas();
-    window.scrollTo(0, 0);
-  }, [categoryId, sort.sortProperty, searchValue, currentPage]);
   return (
     <>
       <div className="content__top">
         <Categories
           categoryId={categoryId}
-          setCategoryId={setCategoryId}
           onChangeCategoryType={onChangeCategoryType}
         />
         <Sort />
       </div>
-      <h2 className="content__title">Все пиццы</h2>
+      <h2 className="content__title">{t.menuTitle}</h2>
       {status === "error" ? (
         <div className="content_error-info">
-          <h2>Pроизашло ошибка 😕</h2>
-          <p>
-            К сожалению, не удалось получить питсы.Попробуйты повторить попытку
-            позже
-          </p>
+          <h2>{t.loadErrorTitle} 😕</h2>
+          <p>{error || t.loadErrorHint}</p>
         </div>
       ) : (
         <div className="content__items">
@@ -139,7 +129,13 @@ const Home = () => {
         </div>
       )}
 
-      <Pagination currentPage={currentPage} onChangePage={onChangePage} />
+      {totalPages > 1 && (
+        <Pagination
+          currentPage={currentPage}
+          pageCount={totalPages}
+          onChangePage={onChangePage}
+        />
+      )}
     </>
   );
 };

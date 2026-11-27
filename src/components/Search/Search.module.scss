@@ -1,19 +1,22 @@
 .root {
-    position: relative;
-    left: -120px;
+  position: relative;
+  width: min(100%, 260px);
 }
 
 .input {
-   
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    padding: 12px 50px;
-    width: 300px;
-    padding-left: 42px;
-    border-radius: 10px;
-    font-size: 16px;
-    transition: all 0.15s ease-in-out;
+  width: 100%;
+  border: 1px solid #eee;
+  background: #f8f8fa;
+  padding: 13px 44px 13px 42px;
+  border-radius: 14px;
+  font-size: 15px;
+  transition: all 0.15s ease-in-out;
 
-    
+  &:focus {
+    background: #fff;
+    border-color: #fe5f1e;
+    box-shadow: 0 0 0 4px rgba(254, 95, 30, 0.08);
+  }
 }
 
 .search {
@@ -27,11 +30,28 @@
 }
 
 .close {
-    width: 20px;
-    height: 20px;
-    right: 15px;
-    top: 15px;
-    opacity: 0.3;
-    position: absolute;
-    cursor: pointer;
+  width: 18px;
+  height: 18px;
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #999;
+  transform: translateY(-50%);
+  cursor: pointer;
+
+  &:hover {
+    background: #eee;
+  }
 }

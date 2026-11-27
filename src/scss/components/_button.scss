@@ -3,7 +3,7 @@
 .button {
   display: inline-block;
   background-color: $orange;
-  border-radius: 30px;
+  border-radius: 14px;
   padding: 10px 20px;
   min-width: 100px;
   text-align: center;
@@ -133,7 +133,8 @@
     display: flex;
     align-items: center;
     line-height: 23px;
-    padding: 12px 25px;
+    padding: 12px 18px;
+    min-width: 145px;
 
     svg {
       margin-right: 8px;

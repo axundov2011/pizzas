@@ -4,23 +4,22 @@ import { useDispatch, useSelector } from "react-redux";
 import CartItem from "../components/CartItem";
 import { clearItems } from "../redux/slices/cartSlice";
 import CartEmty from "../components/CartEmty";
-import { useEffect } from "react";
+import { useLocale } from "../i18n/LocaleContext";
 
 const Cart = () => {
   const dispatch = useDispatch();
-const {totalPrice ,items} = useSelector((state) => state.cart);
-const  totalCount = items.reduce((sum, item) => sum + item.count, 0);
+  const { totalPrice, totalCount, items } = useSelector((state) => state.cart);
+  const { t } = useLocale();
 
+  const onClickClear = () => {
+    if (window.confirm(t.clearCartConfirm)) {
+      dispatch(clearItems());
+    }
+  };
 
-const onClickClear = () => {
-  if(window.confirm('Очистить  корзину?')){
-    dispatch(clearItems());
+  if (!items.length) {
+    return <CartEmty />;
   }
-}
-
-if (!totalPrice) {
- return  <CartEmty />
-}
 
 
 return (
@@ -57,7 +56,7 @@ return (
               strokeLinejoin="round"
             />
           </svg>
-          Корзина
+          {t.cart}
         </h2>
         <div onClick={onClickClear} className="cart__clear">
           <svg
@@ -97,7 +96,7 @@ return (
             />
           </svg>
 
-          <span>Очистить корзину</span>
+          <span>{t.clearCart}</span>
         </div>
       </div>
       <div className="content__items">
@@ -113,11 +112,11 @@ return (
         <div className="cart__bottom-details">
           <span>
             {" "}
-            Всего пицц: <b>{totalCount} шт.</b>{" "}
+            {t.totalPizzas} <b>{totalCount} {t.items}</b>{" "}
           </span>
           <span>
             {" "}
-            Сумма заказа: <b>{totalPrice} ₽</b>{" "}
+            {t.orderTotal} <b>{totalPrice} {t.currency}</b>{" "}
           </span>
         </div>
         <div className="cart__bottom-buttons">
@@ -141,10 +140,10 @@ return (
               />
             </svg>
 
-            <span>Вернуться назад</span>
+            <span>{t.goBack}</span>
           </Link>
           <div  className="button pay-btn">
-            <span>Оплатить сейчас</span>
+            <span>{t.payNow}</span>
           </div>
         </div>
       </div>

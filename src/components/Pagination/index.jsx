@@ -5,7 +5,7 @@ import styles from './pagination.module.scss';
 
 
 
-export const Pagination = ({ currentPage, onChangePage }) => (
+export const Pagination = ({ currentPage, pageCount, onChangePage }) => (
   <ReactPaginate
     className={styles.root}
     breakLabel="..."
@@ -13,7 +13,7 @@ export const Pagination = ({ currentPage, onChangePage }) => (
     previousLabel="<"
     onPageChange={(event) => onChangePage(event.selected + 1)}
     pageRangeDisplayed={4}
-    pageCount={3}
+    pageCount={pageCount}
     forcePage={currentPage - 1}
   />
 );

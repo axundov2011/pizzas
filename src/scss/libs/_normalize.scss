@@ -13,6 +13,7 @@
   }
   
   body {
+    min-height: 100vh;
     -moz-osx-font-smoothing: grayscale;
     -webkit-font-smoothing: antialiased;
     color: $black;
@@ -42,6 +43,15 @@
   
   a {
     text-decoration: none;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  button {
+    color: inherit;
   }
   
   @mixin noselect {
