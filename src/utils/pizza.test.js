@@ -10,5 +10,14 @@ describe("getPizzaVariantPrice", () => {
   it("falls back to the base price for an unknown size", () => {
     expect(getPizzaVariantPrice(500, 99)).toBe(500);
   });
+
+  it("uses the backend price for an exact variant", () => {
+    const variants = [
+      { size: 26, type: 0, price: 395 },
+      { size: 40, type: 1, price: 640 },
+    ];
+
+    expect(getPizzaVariantPrice(395, 2, variants, 1, 40)).toBe(640);
+  });
 });
 

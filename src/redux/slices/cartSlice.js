@@ -55,6 +55,15 @@ const cartSlice = createSlice({
       updateCartTotals(state);
     },
 
+    removeOrderedItems(state, action) {
+      action.payload.forEach((orderedItem) => {
+        const item = state.items.find((entry) => isSameVariant(entry, orderedItem));
+        if (item) item.count -= orderedItem.count;
+      });
+      state.items = state.items.filter((item) => item.count > 0);
+      updateCartTotals(state);
+    },
+
     clearItems(state) {
       state.items = [];
       state.totalPrice = 0;
@@ -63,5 +72,5 @@ const cartSlice = createSlice({
   },
 });
 
-export const { addItem, removeItem, clearItems, minusItem } = cartSlice.actions;
+export const { addItem, removeItem, removeOrderedItems, clearItems, minusItem } = cartSlice.actions;
 export default cartSlice.reducer;

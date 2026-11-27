@@ -142,9 +142,9 @@ return (
 
             <span>{t.goBack}</span>
           </Link>
-          <div  className="button pay-btn">
+          <Link to="/checkout" className="button pay-btn">
             <span>{t.payNow}</span>
-          </div>
+          </Link>
         </div>
       </div>
     </div>

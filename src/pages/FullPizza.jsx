@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { get, ref } from "firebase/database";
-import { getFirebaseDatabase } from "../firebase";
 import { useDispatch } from "react-redux";
 import { addItem } from "../redux/slices/cartSlice";
 import { useLocale } from "../i18n/LocaleContext";
 import { localizePizzaTitle } from "../i18n/translations";
 import { getPizzaVariantPrice } from "../utils/pizza";
+import { getPizzaById } from "../api/pizzaApi";
+import { toast } from "react-toastify";
 
 const FullPizza = () => {
   const [pizza, setPizza] = useState(null);
@@ -22,22 +22,16 @@ const FullPizza = () => {
 
     const fetchPizza = async () => {
       try {
-        const snapshot = await get(
-          ref(getFirebaseDatabase(), `pizzas/${id}`)
-        );
+        const nextPizza = await getPizzaById(id);
         if (active) {
-          if (snapshot.exists()) {
-            const nextPizza = { ...snapshot.val(), id };
-            setPizza(nextPizza);
-            setActiveType(nextPizza.types?.[0] ?? 0);
-            setActiveSize(0);
-          } else {
-            setError(t.notFound);
-          }
+          setPizza(nextPizza);
+          setActiveType(nextPizza.types?.[0] ?? 0);
+          setActiveSize(0);
         }
       } catch (fetchError) {
         if (active) {
           setError(fetchError.message);
+          toast.error(fetchError.message, { toastId: `pizza-error-${id}`, autoClose: false });
         }
       }
     };
@@ -51,7 +45,7 @@ const FullPizza = () => {
   if (error) {
     return (
       <div className="container">
-        <p>{error}</p>
+        <p>{t.loadErrorTitle}</p>
         <Link to="/">{t.backToMenu}</Link>
       </div>
     );
@@ -62,8 +56,14 @@ const FullPizza = () => {
   }
 
   const localizedTitle = localizePizzaTitle(pizza.id, pizza.title, locale);
-  const selectedPrice = getPizzaVariantPrice(pizza.price, activeSize);
   const selectedSize = pizza.sizes[activeSize];
+  const selectedPrice = getPizzaVariantPrice(
+    pizza.price,
+    activeSize,
+    pizza.variants,
+    activeType,
+    selectedSize
+  );
   const addToCart = () => {
     dispatch(
       addItem({

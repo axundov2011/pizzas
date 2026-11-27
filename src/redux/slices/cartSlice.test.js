@@ -3,6 +3,7 @@ import cartReducer, {
   clearItems,
   minusItem,
   removeItem,
+  removeOrderedItems,
 } from "./cartSlice";
 
 const thinSmall = {
@@ -50,5 +51,18 @@ describe("cartSlice", () => {
     expect(state.items).toEqual([]);
     expect(state.totalCount).toBe(0);
     expect(state.totalPrice).toBe(0);
+  });
+
+  it("removes only the ordered quantities, preserving later cart additions", () => {
+    let state = cartReducer(undefined, addItem(thinSmall));
+    const ordered = state.items.map((item) => ({ ...item }));
+    state = cartReducer(state, addItem(thinSmall));
+    state = cartReducer(state, addItem(traditionalLarge));
+    state = cartReducer(state, removeOrderedItems(ordered));
+
+    expect(state.items).toHaveLength(2);
+    expect(state.items[0].count).toBe(1);
+    expect(state.totalPrice).toBe(1000);
+    expect(state.totalCount).toBe(2);
   });
 });

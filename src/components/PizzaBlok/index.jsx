@@ -8,13 +8,19 @@ import { useLocale } from "../../i18n/LocaleContext";
 import { localizePizzaTitle } from "../../i18n/translations";
 import { getPizzaVariantPrice } from "../../utils/pizza";
 
-const PizzaBlok = ({ id, title, price, imageUrl, sizes, types }) => {
+const PizzaBlok = ({ id, title, price, imageUrl, sizes, types, variants }) => {
   const dispatch = useDispatch();
   const { locale, t } = useLocale();
   const [activeType, setActiveType] = useState(types?.[0] ?? 0);
   const [activeSize, setActiveSize] = useState(0);
   const selectedSize = sizes?.[activeSize];
-  const selectedPrice = getPizzaVariantPrice(price, activeSize);
+  const selectedPrice = getPizzaVariantPrice(
+    price,
+    activeSize,
+    variants,
+    activeType,
+    selectedSize
+  );
   const addedCount = useSelector(
     (state) =>
       state.cart.items.find(

@@ -1,47 +1,9 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { get, ref } from "firebase/database";
-import { getFirebaseDatabase } from "../../firebase";
-
-const PAGE_SIZE = 4;
+import { getPizzas } from "../../api/pizzaApi";
 
 export const fetchPizzas = createAsyncThunk(
   "pizza/fetchPizzasStatus",
-  async ({ currentPage, categoryId, sortProperty, searchValue }) => {
-    const snapshot = await get(ref(getFirebaseDatabase(), "pizzas"));
-
-    if (!snapshot.exists()) {
-      throw new Error(
-        'Realtime Database-də "pizzas" məlumatı tapılmadı. Pizza.json faylını Database bölməsinə import edin.'
-      );
-    }
-
-    const sortBy = sortProperty.replace("-", "");
-    const ascending = sortProperty.startsWith("-");
-    const search = searchValue.trim().toLocaleLowerCase();
-    const pizzas = Object.entries(snapshot.val())
-      .map(([id, pizza]) => ({ ...pizza, id }))
-      .filter(
-        (pizza) =>
-          (!categoryId || Number(pizza.category) === Number(categoryId)) &&
-          (!search || pizza.title.toLocaleLowerCase().includes(search))
-      )
-      .sort((left, right) => {
-        const comparison =
-          typeof left[sortBy] === "string"
-            ? left[sortBy].localeCompare(right[sortBy])
-            : left[sortBy] - right[sortBy];
-
-        return ascending ? comparison : -comparison;
-      });
-
-    const totalPages = Math.ceil(pizzas.length / PAGE_SIZE);
-    const start = (currentPage - 1) * PAGE_SIZE;
-
-    return {
-      items: pizzas.slice(start, start + PAGE_SIZE),
-      totalPages,
-    };
-  }
+  async (filters) => getPizzas(filters)
 );
 
 const initialState = {

@@ -2,15 +2,17 @@ import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 
-import logo from "../assets/img/pizza-logo.jpg";
+import logo from "../assets/img/LogoPizza.png";
 import SearchInput from "./Search";
 import { languages } from "../i18n/translations";
 import { useLocale } from "../i18n/LocaleContext";
+import { useAuth } from "../auth/AuthContext";
 
 const Header = () => {
   const location = useLocation();
   const { totalPrice, totalCount } = useSelector((state) => state.cart);
   const { locale, setLocale, t } = useLocale();
+  const { user, logout, loading } = useAuth();
 
   return (
     <div>
@@ -20,13 +22,18 @@ const Header = () => {
             <div className="header__logo">
               <img className="me-3" width="68" src={logo} alt="Pizza logo" />
               <div>
-                <h1>React Pizza</h1>
+                <h1> Pizza</h1>
                 <p>{t.brandTagline}</p>
               </div>
             </div>
           </Link>
           <SearchInput />
           <div className="header__actions">
+            {!loading && (user ? (
+              <button type="button" className="header__auth" onClick={logout}>{t.logout}</button>
+            ) : (
+              <Link className="header__auth" to="/login" state={{ from: "home" }}>{t.login}</Link>
+            ))}
             <div className="language-switcher" aria-label="Language">
               {languages.map((language) => (
                 <button

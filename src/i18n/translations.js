@@ -37,12 +37,41 @@ const en = {
   orderTotal: "Order total:",
   goBack: "Go back",
   payNow: "Pay now",
+  login: "Log in",
+  logout: "Log out",
+  register: "Register",
+  firstName: "First name",
+  lastName: "Last name",
+  email: "Email",
+  phone: "Phone",
+  password: "Password (8–72 characters)",
+  haveAccount: "Already have an account?",
+  noAccount: "Don't have an account?",
+  cardTitle: "Add a demo card",
+  testCardNotice: "Demo only. Do not enter real card details. Use test card 4242 4242 4242 4242 and a future expiry date.",
+  testCardOnly: "Only the demo card 4242 4242 4242 4242 is accepted.",
+  cardNumber: "Card number",
+  cardHolder: "Cardholder name",
+  cardExpiry: "Expiry date",
+  saveCard: "Save demo card",
+  checkoutTitle: "Complete your order",
+  demoPaymentTitle: "Demo payment",
+  demoPaymentNotice: "This is not a real payment. Do not enter card details.",
+  confirmOrder: "Confirm order",
+  orderSubmitting: "Submitting...",
+  paymentSuccessButton: "Simulate successful payment",
+  paymentFailButton: "Simulate failed payment",
+  paymentSucceeded: "Payment succeeded. Your order has been accepted!",
+  paymentFailed: "Payment failed. Please try again.",
+  orderNumber: "Order number",
+  orderDetails: "Order details",
+  orderUnavailable: "Order information is unavailable. Return to the cart to start again.",
   emptyCart: "Your cart is empty",
   emptyCartDescription:
     "You haven't ordered a pizza yet. Go to the menu and choose something delicious.",
   pageNotFound: "Nothing found",
   pageNotFoundDescription: "This page does not exist in our online store.",
-  currency: "₽",
+  currency: "₼",
 };
 
 const ru = {
@@ -78,12 +107,41 @@ const ru = {
   orderTotal: "Сумма заказа:",
   goBack: "Вернуться назад",
   payNow: "Оплатить сейчас",
+  login: "Войти",
+  logout: "Выйти",
+  register: "Регистрация",
+  firstName: "Имя",
+  lastName: "Фамилия",
+  email: "Эл. почта",
+  phone: "Телефон",
+  password: "Пароль (8–72 символа)",
+  haveAccount: "Уже есть аккаунт?",
+  noAccount: "Нет аккаунта?",
+  cardTitle: "Добавить демо-карту",
+  testCardNotice: "Это демо. Не вводите данные настоящей карты. Используйте тестовую карту 4242 4242 4242 4242 и будущую дату окончания.",
+  testCardOnly: "Принимается только тестовая карта 4242 4242 4242 4242.",
+  cardNumber: "Номер карты",
+  cardHolder: "Имя владельца",
+  cardExpiry: "Срок действия",
+  saveCard: "Сохранить демо-карту",
+  checkoutTitle: "Оформление заказа",
+  demoPaymentTitle: "Демо-оплата",
+  demoPaymentNotice: "Это не настоящая оплата. Не вводите данные карты.",
+  confirmOrder: "Подтвердить заказ",
+  orderSubmitting: "Отправка...",
+  paymentSuccessButton: "Имитировать успешную оплату",
+  paymentFailButton: "Имитировать неудачную оплату",
+  paymentSucceeded: "Оплата прошла успешно. Ваш заказ принят!",
+  paymentFailed: "Оплата не прошла. Попробуйте ещё раз.",
+  orderNumber: "Номер заказа",
+  orderDetails: "Информация о заказе",
+  orderUnavailable: "Данные заказа недоступны. Вернитесь в корзину и начните заново.",
   emptyCart: "Корзина пустая",
   emptyCartDescription:
     "Вы ещё не заказывали пиццу. Перейдите в меню и выберите что-нибудь вкусное.",
   pageNotFound: "Ничего не найдено",
   pageNotFoundDescription: "Такая страница отсутствует в нашем интернет-магазине.",
-  currency: "₽",
+  currency: "₼",
 };
 
 const az = {
@@ -119,12 +177,41 @@ const az = {
   orderTotal: "Sifarişin məbləği:",
   goBack: "Geri qayıt",
   payNow: "İndi ödə",
+  login: "Daxil ol",
+  logout: "Çıxış",
+  register: "Qeydiyyat",
+  firstName: "Ad",
+  lastName: "Soyad",
+  email: "E-poçt",
+  phone: "Telefon",
+  password: "Parol (8–72 simvol)",
+  haveAccount: "Artıq hesabınız var?",
+  noAccount: "Hesabınız yoxdur?",
+  cardTitle: "Demo kart əlavə et",
+  testCardNotice: "Bu demo üçündür. Real kart məlumatı daxil etməyin. 4242 4242 4242 4242 test kartından və gələcək tarixdən istifadə edin.",
+  testCardOnly: "Yalnız 4242 4242 4242 4242 test kartı qəbul edilir.",
+  cardNumber: "Kart nömrəsi",
+  cardHolder: "Kart sahibinin adı",
+  cardExpiry: "Bitmə tarixi",
+  saveCard: "Demo kartı əlavə et",
+  checkoutTitle: "Sifarişi tamamla",
+  demoPaymentTitle: "Demo ödəniş",
+  demoPaymentNotice: "Bu real ödəniş deyil. Kart məlumatı daxil etməyin.",
+  confirmOrder: "Sifarişi təsdiqlə",
+  orderSubmitting: "Göndərilir...",
+  paymentSuccessButton: "Ödənişi uğurlu et",
+  paymentFailButton: "Ödənişi uğursuz et",
+  paymentSucceeded: "Ödəniş uğurlu oldu. Sifarişiniz qəbul edildi!",
+  paymentFailed: "Ödəniş uğursuz oldu. Yenidən cəhd edin.",
+  orderNumber: "Sifariş nömrəsi",
+  orderDetails: "Sifariş məlumatları",
+  orderUnavailable: "Sifariş məlumatları əlçatan deyil. Yenidən başlamaq üçün səbətə qayıdın.",
   emptyCart: "Səbət boşdur",
   emptyCartDescription:
     "Hələ pizza sifariş etməmisiniz. Menyuya keçin və nəsə dadlı seçin.",
   pageNotFound: "Heç nə tapılmadı",
   pageNotFoundDescription: "Belə səhifə onlayn mağazamızda mövcud deyil.",
-  currency: "₽",
+  currency: "₼",
 };
 
 export const translations = { en, ru, az };
@@ -140,6 +227,13 @@ const pizzaTitles = {
   7: { en: "Sausage Meat Mix", ru: "Мясной микс с сосисками", az: "Sosisli Ət Mix" },
 };
 
-export const localizePizzaTitle = (id, fallback, locale) =>
-  pizzaTitles[id]?.[locale] || fallback;
+export const localizePizzaTitle = (id, fallback, locale) => {
+  const translation =
+    pizzaTitles[id] ||
+    Object.values(pizzaTitles).find((item) =>
+      Object.values(item).includes(fallback)
+    );
+
+  return translation?.[locale] || fallback;
+};
 

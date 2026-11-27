@@ -20,6 +20,7 @@ import { useNavigate } from "react-router-dom";
 import qs from "qs";
 import { fetchPizzas } from "../redux/slices/pizzaSlice";
 import { useLocale } from "../i18n/LocaleContext";
+import { toast } from "react-toastify";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -82,6 +83,12 @@ const Home = () => {
   }, [filtersReady, getPizzas]);
 
   useEffect(() => {
+    if (status === "error") {
+      toast.error(error || t.loadErrorHint, { toastId: "pizza-load-error", autoClose: false });
+    }
+  }, [status, error, t.loadErrorHint]);
+
+  useEffect(() => {
     if (filtersReady) {
       const queryString = qs.stringify({
         sortProperty: sort.sortProperty,
@@ -121,7 +128,7 @@ const Home = () => {
       {status === "error" ? (
         <div className="content_error-info">
           <h2>{t.loadErrorTitle} 😕</h2>
-          <p>{error || t.loadErrorHint}</p>
+          <p>{t.loadErrorHint}</p>
         </div>
       ) : (
         <div className="content__items">

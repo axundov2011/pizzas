@@ -5,12 +5,29 @@
 - React Router
 - Redux/Toolkit
 - Redux thunk
+- Axios (pizza API)
+- React Toastify notifications
 - Firebase Realtime Database
 - Azerbaijani, English and Russian UI localization
 - classnames
 
-The language preference is stored in the browser. Pizza cards calculate the
-selected size price and keep dough/size variants as separate cart items.
+The language preference and cart are stored in the browser's localStorage.
+Pizza cards calculate the selected size price and keep dough/size variants as
+separate cart items. Cart totals are recalculated when the cart is restored;
+the backend calculates the final order total from its current prices.
+Pizza API requests use the Axios service in `src/api/axiosService.js` and
+connect to `http://localhost:5000/api`.
+
+Checkout uses `POST /api/orders` and the backend's token-protected
+`POST /api/orders/:id/fake-pay` endpoint. This is a demo only: no real
+payment is made or real card information collected. Cash payment is not supported
+by the current backend. The active demo payment information is kept in the
+current browser navigation session.
+The cart is cleared of ordered quantities only after a successful demo payment.
+Checkout requires registration or login and a demo card. Authentication uses a
+bearer token kept in sessionStorage for the current browser tab. Use only the
+test card 4242 4242 4242 4242, a future expiry and a dummy three-digit CVV;
+never enter real card details. Card details are not stored by the frontend.
 
 ## Firebase quraşdırılması və deploy
 
