@@ -22,7 +22,7 @@ const Header = () => {
             <div className="header__logo">
               <img className="me-3" width="68" src={logo} alt="Pizza logo" />
               <div>
-                <h1> Pizza</h1>
+                <h1>Kopernik Pizza</h1>
                 <p>{t.brandTagline}</p>
               </div>
             </div>

@@ -145,7 +145,7 @@ const ru = {
 };
 
 const az = {
-  brandTagline: "Kainatın ən dadlı pizzası",
+  brandTagline: "Kopernik galaksinin en iyi pizzasi",
   searchPlaceholder: "Pizza axtar...",
   categories: ["Hamısı", "Ətli", "Vegetarian", "Qril", "Acılı"],
   sortLabel: "Sırala:",
