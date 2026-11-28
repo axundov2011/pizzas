@@ -1,7 +1,8 @@
 import axios from "axios";
+import { backendUrl } from "./config";
 
 const axiosService = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: `${backendUrl}/api`,
 });
 
 axiosService.interceptors.response.use(

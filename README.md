@@ -16,7 +16,14 @@ Pizza cards calculate the selected size price and keep dough/size variants as
 separate cart items. Cart totals are recalculated when the cart is restored;
 the backend calculates the final order total from its current prices.
 Pizza API requests use the Axios service in `src/api/axiosService.js` and
-connect to `http://localhost:5000/api`.
+connect to `http://localhost:5000/api` by default.
+
+Set `REACT_APP_API_URL` to the backend origin (without `/api`), for example
+`https://your-backend.onrender.com`. Set it in Vercel's environment variables
+and redeploy so it is included in the frontend build. API requests use
+`REACT_APP_API_URL/api`, and relative pizza image paths such as `/img/pizza.jpg`
+use the same backend origin. Absolute image URLs remain unchanged. The backend
+must serve the image files at those paths.
 
 Checkout uses `POST /api/orders` and the backend's token-protected
 `POST /api/orders/:id/fake-pay` endpoint. This is a demo only: no real

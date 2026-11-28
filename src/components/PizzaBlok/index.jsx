@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import { useLocale } from "../../i18n/LocaleContext";
 import { localizePizzaTitle } from "../../i18n/translations";
 import { getPizzaVariantPrice } from "../../utils/pizza";
+import { getImageUrl } from "../../api/config";
 
 const PizzaBlok = ({ id, title, price, imageUrl, sizes, types, variants }) => {
   const dispatch = useDispatch();
@@ -53,7 +54,7 @@ const PizzaBlok = ({ id, title, price, imageUrl, sizes, types, variants }) => {
           <div className="pizza-block__image-wrap">
             <img
               className="pizza-block__image"
-              src={imageUrl}
+              src={getImageUrl(imageUrl)}
               alt={localizedTitle}
             />
             <span>{t.view}</span>

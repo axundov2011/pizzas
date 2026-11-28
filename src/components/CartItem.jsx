@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux";
 import { addItem, minusItem, removeItem } from "../redux/slices/cartSlice";
 import { useLocale } from "../i18n/LocaleContext";
 import { localizePizzaTitle } from "../i18n/translations";
+import { getImageUrl } from "../api/config";
 
 const CartItem = ({ id,
   title,
@@ -35,7 +36,7 @@ const CartItem = ({ id,
   return (
     <div className="cart__item">
       <div className="cart__item-img">
-        <img className="pizza-block__image" src={imageUrl} alt={localizedTitle} />
+        <img className="pizza-block__image" src={getImageUrl(imageUrl)} alt={localizedTitle} />
       </div>
       <div className="cart__item-info">
         <h3>{localizedTitle}</h3>

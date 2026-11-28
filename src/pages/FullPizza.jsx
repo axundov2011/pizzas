@@ -6,6 +6,7 @@ import { useLocale } from "../i18n/LocaleContext";
 import { localizePizzaTitle } from "../i18n/translations";
 import { getPizzaVariantPrice } from "../utils/pizza";
 import { getPizzaById } from "../api/pizzaApi";
+import { getImageUrl } from "../api/config";
 import { toast } from "react-toastify";
 
 const FullPizza = () => {
@@ -81,7 +82,7 @@ const FullPizza = () => {
     <div className="product-page">
       <Link to="/" className="product-page__back">{t.backToMenu}</Link>
       <div className="product-page__image">
-        <img src={pizza.imageUrl} alt={localizedTitle} />
+        <img src={getImageUrl(pizza.imageUrl)} alt={localizedTitle} />
       </div>
       <div className="product-page__content">
         <span className="product-page__eyebrow">React Pizza</span>
