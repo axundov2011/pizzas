@@ -1,5 +1,5 @@
 .root {
-    padding: 100px;
+    padding: clamp(24px, 8vw, 100px);
     text-align: center;
 }
 

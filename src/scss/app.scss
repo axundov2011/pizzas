@@ -42,7 +42,15 @@ body {
     line-height: 1.5;
   }
   &__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 480px) { padding: 24px 18px; }
+  @media (max-width: 480px) {
+    padding: 24px 18px;
+
+    input { font-size: 16px; }
+  }
+
+  @media (max-width: 360px) {
+    &__row { grid-template-columns: minmax(0, 1fr); }
+  }
 }
 
 .checkout {
@@ -185,7 +193,7 @@ body {
 
  &_error-info {
   margin: 100px auto;
-  width: 500px;
+  width: min(100%, 500px);
 
   h2 {
      font-size: 32px;
@@ -232,42 +240,27 @@ body {
     gap: 22px;
 
     @media (max-width: 1260px) {
-     .categories {
-      width: 100%;
-      overflow:auto;
-
-      ul{
-        width: max-content;
+      .categories {
+        min-width: 0;
       }
-     }
-     
-     .sort {
-      padding-left: 20px;
-      b {
+
+      .sort b {
         display: none;
       }
-     }
-
-     @media (max-width: 760px) {
-      flex-direction: column-reverse;
-      align-items: stretch;
-      .categories {
-    ul {
-      li {
-        padding: 8px 20px;
-      }
-    }
-      }
-        
-         }
-
     }
 
     @media (max-width: 820px) {
- .categories {
-  margin-top: 30px;
- }
-    flex-direction: column-reverse;
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 16px;
+
+      .sort {
+        align-self: flex-end;
+      }
+
+      .categories {
+        width: 100%;
+      }
     }
   }
 }
@@ -538,7 +531,7 @@ display: block;
 
     img {
       display: block;
-      width: 300px;
+      width: min(100%, 300px);
       margin: 45px auto 60px;
     }
 
@@ -658,97 +651,111 @@ display: block;
     }
   }
 
-  @media (max-width: 900px) {
-    .header {
-      .container {
-        > a,
-        > [class^="Search_root"] {
-          flex: 1 1 calc(50% - 14px);
-        }
-      }
+}
 
-      &__actions {
-        width: 100%;
-        justify-content: space-between;
-      }
+@media (max-width: 645px) {
+  .content {
+    padding: 24px 0 36px;
+
+    &__title {
+      font-size: 30px;
+      line-height: 1.2;
+      margin: 30px 0 22px;
     }
 
+    &_error-info {
+      margin: 40px auto;
+    }
+  }
+}
+
+@media (max-width: 820px) {
+  .container--cart {
+    width: 100%;
+    margin: 10px auto;
   }
 
-  @media (max-width: 645px) {
-    .header {
-      padding: 20px 0;
+  .cart {
+    &__top {
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-      .container {
-        > a,
-        > [class^="Search_root"] {
-          flex-basis: 100%;
+    &__clear span {
+      font-size: 16px;
+    }
+
+    &__item {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+
+      &-img,
+      &-info,
+      &-count,
+      &-price,
+      &-remove {
+        width: auto;
+      }
+
+      &-img {
+        margin: 0;
+
+        img {
+          width: 64px;
+          height: 64px;
         }
       }
 
-      &__logo p {
-        max-width: 220px;
+      &-info {
+        min-width: 0;
+        overflow-wrap: anywhere;
+
+        h3 { font-size: 18px; line-height: 1.25; }
+        p { font-size: 15px; }
       }
 
-      &__actions {
-        gap: 10px;
-      }
-    }
-
-    .content {
-      padding-top: 24px;
-
-      &__title {
-        font-size: 30px;
-        margin: 30px 0 22px;
-      }
-    }
-
-    .cart {
-      &__item {
-        display: grid;
-        grid-template-columns: 80px 1fr auto;
+      &-count {
+        grid-column: 1 / 3;
+        justify-content: flex-start;
         gap: 12px;
-
-        &-img,
-        &-info,
-        &-count,
-        &-price,
-        &-remove {
-          width: auto;
-        }
-
-        &-info {
-          min-width: 0;
-        }
-
-        &-count {
-          grid-column: 2;
-          justify-content: flex-start;
-          gap: 12px;
-        }
-
-        &-price {
-          grid-column: 3;
-        }
-
-        &-remove {
-          grid-column: 3;
-          grid-row: 1;
-        }
       }
 
-      &__bottom-details,
-      &__bottom-buttons {
-        flex-direction: column;
-        gap: 18px;
+      &-price {
+        grid-column: 3;
+        justify-content: flex-end;
+        white-space: nowrap;
+
+        b { font-size: 18px; }
       }
 
-      &__bottom-buttons {
-        .go-back-btn,
-        .pay-btn {
-          width: 100%;
-        }
+      &-remove {
+        grid-column: 3;
+        grid-row: 1;
+      }
+    }
+
+    &__bottom {
+      margin: 32px 0;
+    }
+
+    &__bottom-details,
+    &__bottom-buttons {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    &__bottom-details span {
+      font-size: 18px;
+    }
+
+    &__bottom-buttons {
+      margin-top: 24px;
+
+      .go-back-btn,
+      .pay-btn {
+        width: 100%;
       }
     }
   }

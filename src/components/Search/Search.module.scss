@@ -1,6 +1,10 @@
 .root {
   position: relative;
   width: min(100%, 260px);
+
+  @media (max-width: 645px) {
+    width: 100%;
+  }
 }
 
 .input {
@@ -16,6 +20,10 @@
     background: #fff;
     border-color: #fe5f1e;
     box-shadow: 0 0 0 4px rgba(254, 95, 30, 0.08);
+  }
+
+  @media (max-width: 645px) {
+    font-size: 16px;
   }
 }
 
