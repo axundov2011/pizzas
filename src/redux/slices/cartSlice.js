@@ -28,6 +28,9 @@ const cartSlice = createSlice({
         isSameVariant(item, action.payload)
       );
       if (findItem) {
+        if (Number.isFinite(action.payload.price)) {
+          findItem.price = action.payload.price;
+        }
         findItem.count++;
       } else {
         state.items.push({
