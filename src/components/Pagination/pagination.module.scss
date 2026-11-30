@@ -21,9 +21,15 @@
         display: inline-block;
         color: #fe5f1e;
   
-        &:hover {
+        &:not([aria-disabled="true"]):hover {
           background-color: #fe5f1e;
           color: #fff;
+        }
+
+        &[aria-disabled="true"] {
+          border-color: #dedde2;
+          color: #aaa;
+          cursor: not-allowed;
         }
       }
     }
